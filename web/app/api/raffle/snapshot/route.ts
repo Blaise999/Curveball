@@ -1,0 +1,2 @@
+import {NextResponse} from 'next/server';import {db,scope} from '@/lib/server/db';
+export async function GET(req:Request){const round=new URL(req.url).searchParams.get('round');if(!round||!/^\d+$/.test(round))return NextResponse.json({error:'Invalid round'},{status:400});try{const rows=await db()`SELECT data,hash,created_at FROM cb_snapshots WHERE scope=${scope()} AND round=${round}`;return rows.length?NextResponse.json(rows[0]):NextResponse.json({error:'Snapshot not published yet'},{status:404});}catch{return NextResponse.json({error:'Snapshot unavailable'},{status:503});}}

@@ -1,0 +1,18 @@
+[
+  {
+    "address": "REPLACE_WITH_CONTROLLED_WALLET_ADDRESS",
+    "signature": "REPLACE_WITH_SIGNATURE_OF_THE_PRINTED_MESSAGE",
+    "username": "your_handle",
+    "displayName": "Your Display Name",
+    "bio": "What you create or collect on Curveball.",
+    "role": "Creator",
+    "avatarSeed": "unique-avatar-seed",
+    "avatarUrl": "",
+    "cover": 0,
+    "website": "",
+    "discoverable": true,
+    "showActivity": true,
+    "showCollection": true,
+    "messagePolicy": "everyone"
+  }
+]
