@@ -4218,3 +4218,116 @@ a:hover .nft {
       center;
   }
 }
+
+.market-head {
+  background:
+    linear-gradient(90deg, #221b32 1%, #513268 48%, transparent 73%),
+    url("/snow-leopard.webp") right 36% / 48% auto no-repeat,
+    #b86df2;
+  padding: clamp(28px, 4vw, 56px);
+}
+#featured {
+  scroll-margin-top: 100px;
+}
+.editions .nft-body {
+  display: grid;
+  width: 100%;
+  background: none;
+  border: 0;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  gap: 7px;
+  padding: 17px;
+}
+.editions .nft-body:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.editions .nft-body > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--flame);
+  font: 600 11px var(--instrument);
+  letter-spacing: 0.1em;
+}
+.editions strong {
+  font: 600 19px var(--display);
+  letter-spacing: -0.035em;
+}
+.editions small,
+.piece-info p {
+  color: var(--chalk-mute);
+}
+.editions .nft:is(:hover, :focus-within) {
+  border-color: var(--flame);
+}
+.editions a.missing-art {
+  position: relative;
+  z-index: 1;
+}
+.art-dialog {
+  border-radius: 22px;
+  border: 1px solid var(--edge);
+  color: var(--chalk);
+  padding: 0;
+  margin: auto;
+  background: var(--panel);
+  width: min(92vw, 60vh, 560px);
+  max-height: 92svh;
+}
+.art-dialog::backdrop {
+  background: #050609db;
+  backdrop-filter: blur(6px);
+}
+.dismiss {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 1px solid #fff4;
+  border-radius: 50%;
+  background: #111e;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+  width: 42px;
+  height: 42px;
+}
+.piece-info {
+  padding: 22px;
+}
+.piece-info h2 {
+  margin-top: 9px;
+}
+@media (max-width: 650px) {
+  .market-head {
+    padding: 24px 14px;
+    background-size:
+      100% 100%,
+      68% auto,
+      auto;
+    background-position:
+      center,
+      right -48px center,
+      center;
+  }
+  .market-head h1 {
+    font-size: clamp(24px, 6vw, 36px);
+  }
+  .market-head .btn {
+    font-size: 12px;
+    padding: 0 10px;
+    min-height: 40px;
+  }
+  .editions .nft-body {
+    padding: 11px;
+  }
+  .editions strong {
+    font-size: 16px;
+  }
+  .editions small {
+    font-size: 11px;
+  }
+}

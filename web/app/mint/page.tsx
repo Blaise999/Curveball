@@ -8,13 +8,26 @@ import {
   useWriteContract,
 } from "wagmi";
 import { nftAbi } from "@/lib/nft/abi";
-import { NFT } from "@/lib/nft/config";
+import { NFT, nativeEnabled } from "@/lib/nft/config";
 import { eth } from "@/lib/format";
 import { useEthUsd } from "@/lib/nft/useEthUsd";
 import { ImagePicker } from "@/components/ImagePicker";
 import { MoneyWarning } from "@/components/nft/MoneyWarning";
 
 export default function MintPage() {
+  if (!nativeEnabled)
+    return (
+      <div className="panel empty">
+        <h1>Minting is not available yet</h1>
+        <p>Curveball’s NFT contract is not connected.</p>
+        <a className="btn btn-buy" href="/gallery">
+          Browse artwork
+        </a>
+      </div>
+    );
+  return <MintForm />;
+}
+function MintForm() {
   const { isConnected } = useAccount();
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -25,11 +38,29 @@ export default function MintPage() {
 
   const ethUsd = useEthUsd();
 
-  const { data: fee } = useReadContract({ address: NFT, abi: nftAbi, functionName: "mintFee" });
-  const { data: active } = useReadContract({ address: NFT, abi: nftAbi, functionName: "mintActive" });
-  const { data: minted } = useReadContract({ address: NFT, abi: nftAbi, functionName: "totalMinted" });
+  const { data: fee } = useReadContract({
+    address: NFT,
+    abi: nftAbi,
+    functionName: "mintFee",
+  });
+  const { data: active } = useReadContract({
+    address: NFT,
+    abi: nftAbi,
+    functionName: "mintActive",
+  });
+  const { data: minted } = useReadContract({
+    address: NFT,
+    abi: nftAbi,
+    functionName: "totalMinted",
+  });
 
-  const { writeContract, data: hash, isPending, error, reset } = useWriteContract();
+  const {
+    writeContract,
+    data: hash,
+    isPending,
+    error,
+    reset,
+  } = useWriteContract();
   const { isLoading: confirming, isSuccess } = useWaitForTransactionReceipt({
     hash,
     query: { enabled: !!hash },
@@ -60,7 +91,11 @@ export default function MintPage() {
       const res = await fetch("/api/nft/metadata", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), description: description.trim(), image }),
+        body: JSON.stringify({
+          name: name.trim(),
+          description: description.trim(),
+          image,
+        }),
       });
       const data = (await res.json()) as { uri?: string; error?: string };
       if (!res.ok || !data.uri) {
@@ -82,7 +117,8 @@ export default function MintPage() {
     }
   }
 
-  const ready = isConnected && name.trim() && image && active === true && fee !== undefined;
+  const ready =
+    isConnected && name.trim() && image && active === true && fee !== undefined;
 
   if (isSuccess) {
     return (
@@ -92,7 +128,9 @@ export default function MintPage() {
           Your NFT is on-chain and in your wallet. It&apos;ll show up in the
           gallery and on your profile.
         </p>
-        <a className="btn btn-buy" href="/gallery">See the gallery</a>
+        <a className="btn btn-buy" href="/gallery">
+          See the gallery
+        </a>
       </div>
     );
   }
@@ -109,13 +147,31 @@ export default function MintPage() {
         </div>
 
         <div>
-          <label className="label" htmlFor="name">Name</label>
-          <input id="name" className="field" maxLength={60} value={name} placeholder="Untitled #1" onChange={(e) => setName(e.target.value)} />
+          <label className="label" htmlFor="name">
+            Name
+          </label>
+          <input
+            id="name"
+            className="field"
+            maxLength={60}
+            value={name}
+            placeholder="Untitled #1"
+            onChange={(e) => setName(e.target.value)}
+          />
         </div>
 
         <div>
-          <label className="label" htmlFor="desc">Description</label>
-          <input id="desc" className="field" maxLength={280} value={description} placeholder="Optional" onChange={(e) => setDescription(e.target.value)} />
+          <label className="label" htmlFor="desc">
+            Description
+          </label>
+          <input
+            id="desc"
+            className="field"
+            maxLength={280}
+            value={description}
+            placeholder="Optional"
+            onChange={(e) => setDescription(e.target.value)}
+          />
         </div>
 
         <ImagePicker value={image} onChange={setImage} />
@@ -124,7 +180,9 @@ export default function MintPage() {
 
         {pinError && <p className="err">{pinError}</p>}
         {error && <p className="err">{error.message.split("\n")[0]}</p>}
-        {active === false && <p className="err">Minting is paused right now.</p>}
+        {active === false && (
+          <p className="err">Minting is paused right now.</p>
+        )}
 
         <button
           className="btn btn-buy"
@@ -145,7 +203,9 @@ export default function MintPage() {
 
       <div className="panel mint-stage" data-lit="flame">
         <div>
-          <p className="mute small" style={{ margin: "0 0 8px" }}>Mint fee</p>
+          <p className="mute small" style={{ margin: "0 0 8px" }}>
+            Mint fee
+          </p>
           <div className="mint-fee-row">
             <span className="num num-xl">{eth(mintFee, 4)}</span>
             <span className="mute num num-md">ETH</span>
@@ -158,7 +218,9 @@ export default function MintPage() {
         </div>
 
         <p className="supply">
-          {minted !== undefined ? `${(minted as bigint).toString()} minted so far` : "—"}
+          {minted !== undefined
+            ? `${(minted as bigint).toString()} minted so far`
+            : "—"}
         </p>
       </div>
     </div>

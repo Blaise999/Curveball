@@ -3,16 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "node init && next dev",
+    "build": "node init && next build",
+    "start": "node init && next start",
     "typecheck": "next typegen && tsc --noEmit",
     "db:migrate": "node --import tsx scripts/db-migrate.ts",
     "index": "node --import tsx scripts/index.ts",
     "test": "node --import tsx --test tests/*.test.ts",
     "raffle:publish": "node --import tsx scripts/raffle-publish.ts",
     "profiles:seed": "node --import tsx scripts/seed-profiles.ts",
-    "build:cloudflare": "opennextjs-cloudflare build",
+    "build:cloudflare": "node init && opennextjs-cloudflare build",
     "deploy": "opennextjs-cloudflare deploy"
   },
   "dependencies": {
